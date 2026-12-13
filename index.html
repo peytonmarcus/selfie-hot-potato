@@ -106,9 +106,9 @@ main{max-width:720px;margin:0 auto;padding:18px 16px 120px;display:grid;gap:16px
  <section class="card">
   <h2>Round timing</h2>
   <p class="mut">More players means longer rounds. Rounds get shorter as people drop out.</p>
-  <label class="sl">Seconds per player <b id="perv"></b><input type="range" id="per" min="3" max="15"></label>
-  <label class="sl">Shortest round <b id="minv"></b><input type="range" id="min" min="5" max="30"></label>
-  <label class="sl">Longest round <b id="maxv"></b><input type="range" id="max" min="20" max="120" step="5"></label>
+  <label class="sl">Seconds per player <b id="perv"></b><input type="range" id="per" min="3" max="30"></label>
+  <label class="sl">Shortest round <b id="minv"></b><input type="range" id="min" min="5" max="60"></label>
+  <label class="sl">Longest round <b id="maxv"></b><input type="range" id="max" min="20" max="240" step="5"></label>
   <label class="tog"><input type="checkbox" id="sur"><span>Surprise stop: the music cuts out at a random moment in the last 40% of each round, so nobody can count it down.</span></label>
   <div id="prev"></div>
  </section>
@@ -268,8 +268,8 @@ const KN=Object.fromEntries(KINDS.map(k=>[k.id,k]));
 const CHAL=['pattern','dice','monkey','trivia','math','flags'];
 
 /* ---------- settings ---------- */
-const S={players:[],per:6,min:10,max:60,surprise:true,selPct:50,on:{}};
-try{Object.assign(S,JSON.parse(localStorage.getItem('shp-v1')||'{}'))}catch(e){}
+const S={players:[],per:12,min:20,max:120,surprise:true,selPct:50,on:{},v:2};
+try{const o=JSON.parse(localStorage.getItem('shp-v1')||'{}');if(o.per&&o.v!==2){o.per=Math.min(30,o.per*2);o.min=Math.min(60,o.min*2);o.max=Math.min(240,o.max*2)}o.v=2;Object.assign(S,o)}catch(e){}
 S.on=Object.assign(Object.fromEntries(KINDS.map(k=>[k.id,true])),S.on||{});
 const save=()=>{try{localStorage.setItem('shp-v1',JSON.stringify(S))}catch(e){}};
 const roundLen=n=>Math.min(S.max,Math.max(S.min,n*S.per));
