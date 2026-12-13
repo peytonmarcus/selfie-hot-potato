@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Selfie Hot Potato</title>
-<meta name="claude:search" content="A pass-the-phone party game that mixes hot potato and musical chairs. Upbeat music speeds up while players pass a phone around a circle, and each turn spins up a selfie with your whole face in frame or a quick challenge: pattern match, dice doubles, catching bananas with Clover the dog, trivia, math or flag finder, plus skip and reverse cards. A shaggy gray cartoon dog named Clover is the mascot. Whoever holds the phone when the music stops is out, and the game ends with an automatic blooper collage. Soft charcoal, paper and clover-green look with banana-yellow buttons.">
+<title>Clover's Hot Potato</title>
+<meta name="claude:search" content="Clover's Hot Potato is a pass-the-phone party game that mixes hot potato and musical chairs. Upbeat music speeds up while players pass a phone around a circle, and each turn spins up a selfie with your whole face in frame or a quick challenge: pattern match, dice doubles, catching bananas with Clover the dog, trivia, math or flag finder, plus skip and reverse cards. A shaggy gray cartoon dog named Clover is the mascot. Whoever holds the phone when the music stops is out, and the game ends with an automatic blooper collage. Soft charcoal, paper and clover-green look with banana-yellow buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <header class="hero">
  <div class="hin">
   <div>
-   <h1>Selfie <span>Hot</span> Potato</h1>
+   <h1>Clover's <span>Hot</span> Potato</h1>
    <p>Pass the phone around the circle while the music speeds up. Each turn spins up a selfie or a quick challenge you must beat to pass it on. Holding the phone when the music stops? You're out.</p>
   </div>
   <div class="mascot">
@@ -1040,8 +1040,8 @@ async function buildCollage(){
   x.fillStyle='rgba(234,195,106,.25)';for(let j=0,r=0;j<H+60;j+=60,r++)for(let i=r%2?30:0;i<W+60;i+=60){x.beginPath();x.arc(i,j,6,0,7);x.fill()}
   const win=G.alive[0];
   x.textAlign='center';x.textBaseline='alphabetic';
-  x.fillStyle='#4f6d42';x.font='96px "Lilita One", Impact, sans-serif';x.fillText('Selfie Hot Potato',W/2,136,W-80);
-  x.fillStyle='#fff';x.fillText('Selfie Hot Potato',W/2,128,W-80);
+  x.fillStyle='#4f6d42';x.font='96px "Lilita One", Impact, sans-serif';x.fillText("Clover's Hot Potato",W/2,136,W-80);
+  x.fillStyle='#fff';x.fillText("Clover's Hot Potato",W/2,128,W-80);
   x.fillStyle='#f6e2a8';x.font='800 38px Nunito, sans-serif';
   x.fillText(`${win} wins! · ${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}`,W/2,186,W-80);
   const rev=[...G.photos].reverse();
@@ -1074,7 +1074,7 @@ function finish(){
 function fanfare(){if(!audio())return;const t=ac.currentTime+.1;[523,659,784,1047].forEach((f,i)=>tone(t+i*.12,f,.35,'square',.12))}
 $('#savec').addEventListener('click',()=>{
   if(!dl||!colCanvas)return;
-  colCanvas.toBlob(b=>{dl.save({filename:'selfie-hot-potato.jpg',data:b}).then(()=>{$('#savehint').textContent='Collage saved.'}).catch(e=>{
+  colCanvas.toBlob(b=>{dl.save({filename:'clovers-hot-potato.jpg',data:b}).then(()=>{$('#savehint').textContent='Collage saved.'}).catch(e=>{
     if(e&&e.code==='declined')return;
     if(e&&['unavailable','host_unavailable','not_granted','capability_disabled','capability_removed'].includes(e.code)){$('#savec').hidden=true}
     $('#savehint').textContent='Saving did not work here. Press and hold the collage to save it.';
